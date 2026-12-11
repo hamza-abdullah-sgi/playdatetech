@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol (@playdatetech/core)</title>
+  <meta name="description" content="PlayDateTech (@playdatetech/core v1.2.1) is a standalone, zero-server decentralized trust and 7-layer full mesh protocol in strict TypeScript. Blockchain without the blockchain." />
+  <link rel="canonical" href="https://playdatetech.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PlayDateTech" />
+  <meta property="og:title" content="PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol" />
+  <meta property="og:description" content="Blockchain without the blockchain. Standalone strict-TypeScript decentralized trust and 7-layer full mesh protocol (@playdatetech/core v1.2.1)." />
+  <meta property="og:url" content="https://playdatetech.org/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol" />
+  <meta name="twitter:description" content="Blockchain without the blockchain. Standalone strict-TypeScript decentralized trust and 7-layer full mesh protocol (@playdatetech/core v1.2.1)." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       Sticky Executive Header & Navigation
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="PlayDateTech Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="2.6" fill="currentColor"></circle>
+            <line x1="12" y1="2" x2="12" y2="9.4"></line>
+            <line x1="21" y1="17" x2="14.3" y2="13.3"></line>
+            <line x1="3" y1="17" x2="9.7" y2="13.3"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PlayDateTech</span>
+          <span class="brand-meta">@playdatetech/core &middot; v1.2.1</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#architecture">Architecture</a></li>
+          <li><a class="nav-link" href="#stack">Protocol Stack</a></li>
+          <li><a class="nav-link" href="#security">Security</a></li>
+          <li><a class="nav-link" href="#developers">SDK &amp; CLI</a></li>
+          <li><a class="nav-link" href="#sectors">Sectors</a></li>
+          <li><a class="nav-link" href="#verification">Verification</a></li>
+        </ul>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-pdf-group" role="group" aria-label="Official PDF Downloads">
+          <a
+            class="nav-pdf-link"
+            href="downloads/PlayDateTech_Description.pdf"
+            download="PlayDateTech_Description.pdf"
+            title="Download PlayDateTech Description (PDF)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Description PDF
+          </a>
+          <a
+            class="nav-pdf-link"
+            href="downloads/PlayDateTech_How_To_Guide.pdf"
+            download="PlayDateTech_How_To_Guide.pdf"
+            title="Download PlayDateTech How-To Guide (PDF)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            How-To Guide PDF
+          </a>
+        </div>
+
+        <a class="nav-cta" href="#downloads">Downloads</a>
+      </nav>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <ul class="mobile-drawer-list">
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#stack">Protocol Stack</a></li>
+        <li><a href="#security">Security Model</a></li>
+        <li><a href="#developers">SDK &amp; CLI Workbench</a></li>
+        <li><a href="#sectors">Target Sectors</a></li>
+        <li><a href="#verification">Verification &amp; QA</a></li>
+        <li><a href="#downloads">Documentation Center</a></li>
+      </ul>
+      <div class="mobile-drawer-downloads">
+        <p class="mobile-drawer-downloads-title">Direct PDF Downloads</p>
+        <a
+          class="nav-pdf-link"
+          href="downloads/PlayDateTech_Description.pdf"
+          download="PlayDateTech_Description.pdf"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download PlayDateTech Description (PDF)
+        </a>
+        <a
+          class="nav-pdf-link"
+          href="downloads/PlayDateTech_How_To_Guide.pdf"
+          download="PlayDateTech_How_To_Guide.pdf"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download PlayDateTech How-To Guide (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         Hero Section
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Release v1.2.1 &middot; W3C DID 1.0 &middot; Zero-Server Infrastructure
+          </div>
+          <h1>
+            Blockchain without the blockchain.
+            <span class="headline-accent">Enterprise-grade decentralized trust &amp; mesh.</span>
+          </h1>
+          <p class="hero-lead">
+            <strong>PlayDateTech</strong> (<code>@playdatetech/core</code>) is a standalone, strict-TypeScript trust protocol and 7-layer full mesh stack. Devices authenticate with W3C <code>did:key</code> identities, exchange forward-secret Double-Ratchet sessions, synchronize conflict-free CRDT state offline, and route authenticated onion packets across multi-hop links—with no central server, ledger, or token.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#developers">
+              Explore SDK &amp; CLI
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="downloads/PlayDateTech_Description.pdf"
+              download="PlayDateTech_Description.pdf"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Description PDF
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="downloads/PlayDateTech_How_To_Guide.pdf"
+              download="PlayDateTech_How_To_Guide.pdf"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              How-To Guide PDF
+            </a>
+          </div>
+
+          <div class="hero-install" aria-label="Install command">
+            <span><span class="hero-install-prompt">$</span> <code id="installCmd">npm install @playdatetech/core</code></span>
+            <button class="copy-mini-btn" type="button" data-copy-target="installCmd">Copy</button>
+          </div>
+        </div>
+
+        <!-- Interactive Multi-Hop Mesh & Onion Telemetry Blueprint -->
+        <aside class="telemetry-card" aria-label="Interactive Multi-Hop Mesh Architecture Visualizer">
+          <div class="telemetry-header">
+            <span class="telemetry-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Protocol Telemetry &middot; /playdate/mesh/1.0.0
+            </span>
+            <span class="status-pill">VERIFIED v1.2.1</span>
+          </div>
+
+          <div class="telemetry-modes" role="tablist" aria-label="Routing topology modes">
+            <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mesh-mode="onion3">3-Hop Onion Mesh</button>
+            <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mesh-mode="tcp4">4-Hop TCP Chain</button>
+            <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mesh-mode="dtn">Offline DTN Ferry</button>
+          </div>
+
+          <div class="telemetry-canvas">
+            <svg class="mesh-svg" id="meshTopologySvg" viewBox="0 0 460 175" role="img" aria-label="Multi-hop encrypted mesh topology diagram"></svg>
+          </div>
+
+          <div class="telemetry-specs" id="telemetrySpecs">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Verified Engineering Metrics Strip
+         =================================================================== -->
+    <section class="metrics-strip" aria-label="Protocol Verification Summary">
+      <div class="container">
+        <div class="metrics-grid tabular">
+          <div class="metric-item">
+            <div class="metric-value">10</div>
+            <div class="metric-label">Standardized Protocol IDs (<code>/playdate/*</code>)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value"><span class="accent-teal">141</span> / 141</div>
+            <div class="metric-label">Automated Tests Passing across 19 Suites</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">98.92%</div>
+            <div class="metric-label">V8 Statement &amp; Line Coverage (95.37% Branch)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">~117 B</div>
+            <div class="metric-label">Linear Binary Onion Overhead per Relay Hop</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">0</div>
+            <div class="metric-label">Central Servers, Ledgers, Tokens, or Gas Fees</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Architecture & Strategic Positioning
+         =================================================================== -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 &middot; Architectural Principle</span>
+          <h2>No server should ever be required.</h2>
+          <p>
+            PlayDateTech separates durable trust infrastructure from consumer applications. Every layer—identity, forward-secret encryption, naming, topology, congestion control, and delay-tolerant routing—treats the user's device as the cryptographic authority, local vault, and network peer.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <div class="principle-num">PRINCIPLE 01</div>
+            <h3>Device-First Authority</h3>
+            <p>Ed25519 keypairs encoded as W3C <code>did:key</code> identifiers are generated and custodied exclusively on-device, eliminating central identity providers and key-escrow liabilities.</p>
+          </article>
+          <article class="principle-card">
+            <div class="principle-num">PRINCIPLE 02</div>
+            <h3>Offline-Native Continuity</h3>
+            <p>Conflict-free LWW-Map, Set, Counter, and List CRDTs combine with bounded store-and-forward queues and epidemic carry-forward so operations continue seamlessly during complete internet blackouts.</p>
+          </article>
+          <article class="principle-card">
+            <div class="principle-num">PRINCIPLE 03</div>
+            <h3>Protocol, Not Application Lock-In</h3>
+            <p>Shipped as a zero-backend strict-TypeScript ESM library (<code>@playdatetech/core</code>) and headless CLI so healthcare, civil, legal, emergency, and enterprise teams share one interoperable trust standard.</p>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Institutional Requirement</th>
+                  <th>Centralized Cloud</th>
+                  <th>Public Blockchain</th>
+                  <th class="col-pdt">PlayDateTech (@playdatetech/core)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cryptographic Identity</td>
+                  <td>Platform-issued accounts</td>
+                  <td>Wallet addresses</td>
+                  <td class="col-pdt"><span class="badge-yes">W3C DID 1.0 (did:key / Ed25519)</span></td>
+                </tr>
+                <tr>
+                  <td>Tamper-Evident Auditability</td>
+                  <td>Mutable vendor logs</td>
+                  <td>Public global ledger</td>
+                  <td class="col-pdt"><span class="badge-yes">Private SHA-256 hash-chained &amp; signed audit log</span></td>
+                </tr>
+                <tr>
+                  <td>No Central Authority</td>
+                  <td><span class="badge-no">No (single operator)</span></td>
+                  <td>Yes</td>
+                  <td class="col-pdt"><span class="badge-yes">Yes &mdash; peer-to-peer &amp; self-certifying</span></td>
+                </tr>
+                <tr>
+                  <td>Full Offline &amp; Mesh Operation</td>
+                  <td><span class="badge-no">No</span></td>
+                  <td><span class="badge-no">No (requires consensus RPC)</span></td>
+                  <td class="col-pdt"><span class="badge-yes">Yes &mdash; CRDTs + 7-hop DTN onion mesh</span></td>
+                </tr>
+                <tr>
+                  <td>Private by Default</td>
+                  <td>Vendor-readable metadata</td>
+                  <td>Public on-chain history</td>
+                  <td class="col-pdt"><span class="badge-yes">Double Ratchet + sealed outer onion envelopes</span></td>
+                </tr>
+                <tr>
+                  <td>Transaction Fees / Mining</td>
+                  <td>SaaS seats &amp; egress billing</td>
+                  <td>Gas fees &amp; token volatility</td>
+                  <td class="col-pdt"><span class="badge-yes">None (lightweight PoW only at DID admission)</span></td>
+                </tr>
+                <tr>
+                  <td>User Data Custody &amp; eIDAS 2.0</td>
+                  <td>Custodial cloud database</td>
+                  <td>Partial (immutable public state)</td>
+                  <td class="col-pdt"><span class="badge-yes">Complete AES-256-GCM custody + Selective VCs</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Interactive Protocol Stack Explorer
+         =================================================================== -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 &middot; Interactive Protocol Blueprint</span>
+          <h2>Complete 10-layer trust and mesh architecture.</h2>
+          <p>
+            Select any layer below to inspect its standardized protocol ID, TypeScript source modules, hard operational limits, and cryptographic guarantees implemented in <code>@playdatetech/core</code> v1.2.1.
+          </p>
+        </div>
+
+        <div class="stack-explorer">
+          <div class="stack-list" id="stackLayerList" role="tablist" aria-label="PlayDateTech Protocol Stack Layers">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="stack-detail-panel" id="stackDetailPanel" role="tabpanel" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Cryptographic & Security Architecture
+         =================================================================== -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 &middot; Cryptographic &amp; Mesh Security Model</span>
+          <h2>Hardened by design. Audited across every layer.</h2>
+          <p>
+            Every boundary—from elliptic-curve key agreement and forward-secret sessions to revocation registries, onion relays, and HTTP gateways—enforces fail-closed validation and memory-bounded execution.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>RFC 7748 X25519 &amp; Identity Integrity</h3>
+            <p>Birational Ed25519-to-X25519 derivation rejects degenerate and low-order curve points in a single scalar multiplication (<code>safeX25519Before</code>). Full keypair consistency is enforced on import alongside domain-separated dual-signed key rotations.</p>
+            <div class="card-meta-tag">src/primitives/identity.ts &middot; encryption.ts</div>
+          </article>
+
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Signal-Style Double Ratchet (FS + PCS)</h3>
+            <p>Directional HMAC-SHA256 send/receive chains erase message keys immediately. Ephemeral X25519 DH root rotations heal post-compromise state while binding the entire canonical packet header into per-message AEAD keys to stop MitM key swaps.</p>
+            <div class="card-meta-tag">src/primitives/ratchet.ts &middot; groupEncryption.ts</div>
+          </article>
+
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h3>Authenticated Onion &amp; Sealed Metadata</h3>
+            <p>Innermost onion payloads carry an Ed25519 sender signature bound to recipient DID, message ID, reverse path, and payload hash. Outer hop frames conceal final endpoints (<code>'onion-sealed'</code>), clear <code>hopPath</code>, rotate per-hop IDs, and pad to uniform buckets.</p>
+            <div class="card-meta-tag">src/mesh/onionEncryption.ts &middot; hopRouter.ts</div>
+          </article>
+
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="9 15 11 17 15 13"></polyline>
+              </svg>
+            </div>
+            <h3>W3C VCs, VPs &amp; Composite Revocation</h3>
+            <p>Offline canonical-JSON VCs sign claims and proof options; salted SHA-256 selective disclosure reveals minimal claims; challenge- and domain-bound VPs prevent replay; and <code>(issuer, credentialId)</code> composite revocation keys eliminate cross-issuer un-revocation.</p>
+            <div class="card-meta-tag">src/primitives/credentials.ts</div>
+          </article>
+
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>AAD-Bound Vaults &amp; Shamir VSS</h3>
+            <p>Local records encrypt with PBKDF2-SHA256 (persisted iterations) + AES-256-GCM bound to storage key AAD across serialized <code>0o600</code> file and IndexedDB backends. M-of-N <code>GF(256)</code> Shamir recovery verifies signed SHA-512 commitments per guardian share.</p>
+            <div class="card-meta-tag">encryptedStorage.ts &middot; socialRecovery.ts</div>
+          </article>
+
+          <article class="security-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>Sybil PoW, Max-Flow Eclipse &amp; SSRF Guard</h3>
+            <p>4-leading-zero SHA-256 DID PoW deters Sybil floods; route poisoning triggers permanent exclusion; exact Edmonds-Karp max-flow validates <code>&ge; 3</code> trusted node-disjoint paths; and gateways block loopback/private/metadata SSRF, redirects, and unbounded response streams.</p>
+            <div class="card-meta-tag">sybilDefense.ts &middot; adaptiveRouter.ts &middot; fetchForwarder.ts</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Developer SDK & Headless CLI Workbench
+         =================================================================== -->
+    <section class="section section-dark" id="developers">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 &middot; Developer SDK &amp; Headless CLI</span>
+          <h2>One strict-TypeScript ESM package. Zero backend setup.</h2>
+          <p>
+            Integrate the unified <code>PlayDateNode</code> coordinator into Node.js or browser applications, or operate identities, credentials, Shamir recovery bundles, and deterministic test vectors directly from the terminal CLI.
+          </p>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-bar">
+            <div class="workbench-tabs" id="codeTabList" role="tablist" aria-label="SDK and CLI Code Examples">
+              <button class="code-tab active" type="button" role="tab" aria-selected="true" data-code-tab="node">PlayDateNode</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="ratchet">Double Ratchet &amp; Groups</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="vc">W3C VCs &amp; Disclosure</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="mesh">Multi-Hop Mesh &amp; TCP</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-code-tab="cli">Headless CLI</button>
+            </div>
+            <button class="workbench-copy-btn" type="button" id="copyCodeBtn">Copy Snippet</button>
+          </div>
+          <div class="workbench-body">
+            <pre><code id="workbenchCode"></code></pre>
+          </div>
+          <div class="workbench-caption">
+            <span id="workbenchCaptionText"></span>
+            <span>Imports from <code>@playdatetech/core</code> (ESM + full <code>.d.ts</code> declarations)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Institutional & Enterprise Sectors
+         =================================================================== -->
+    <section class="section" id="sectors">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 &middot; Target Sectors &amp; Deployments</span>
+          <h2>Engineered for high-trust, high-consequence environments.</h2>
+          <p>
+            Because PlayDateTech requires neither cloud availability nor public-ledger exposure, organizations deploy it across regulated, sovereign, and disconnected operating theatres.
+          </p>
+        </div>
+
+        <div class="sectors-grid">
+          <article class="sector-card">
+            <span class="sector-tag">Civil &amp; Sovereign</span>
+            <h3>Government &amp; eIDAS 2.0 Wallets</h3>
+            <p>Issue offline-verifiable W3C credentials with salted selective claim disclosure, numeric predicates, and decentralized revocation registries for citizen identity and stateless/refugee documentation.</p>
+          </article>
+
+          <article class="sector-card">
+            <span class="sector-tag">Life Sciences</span>
+            <h3>Healthcare &amp; Clinical Research</h3>
+            <p>Place medical records and signed clinical-trial consents under AES-256-GCM patient custody with tamper-evident audit chains and conflict-free offline synchronization across field clinics.</p>
+          </article>
+
+          <article class="sector-card">
+            <span class="sector-tag">Resilience</span>
+            <h3>Disaster &amp; Remote Response</h3>
+            <p>Maintain authenticated multi-hop communications and epidemic delay-tolerant ferrying across WiFi Direct, Bluetooth 5, and LoRa links when cellular towers and backbone fiber fail.</p>
+          </article>
+
+          <article class="sector-card wide">
+            <span class="sector-tag">Governance &amp; Press</span>
+            <h3>Legal Evidence Chains &amp; Investigative Journalism</h3>
+            <p>Combine SHA-256 hash-chained Ed25519 audit logs with Signal-style Double-Ratchet forward secrecy, metadata-sealed onion routing, and M-of-N Shamir social recovery for whistleblower protection and verifiable chain of custody.</p>
+          </article>
+
+          <article class="sector-card wide">
+            <span class="sector-tag">Private Networks</span>
+            <h3>Zero-Backend Enterprise &amp; Family Coordination</h3>
+            <p>Run private scheduling, messaging, and epoch-rotated group channels using self-certifying <code>.playdate</code> names and peer-contributed circuit relays—zero subscription lock-in, zero telemetry harvesting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Verification & Quality Assurance Ledger
+         =================================================================== -->
+    <section class="section section-alt" id="verification">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 &middot; Verification &amp; Release Quality</span>
+          <h2>Continuous cryptographic, TCP, stress, and fuzz verification.</h2>
+          <p>
+            Release <code>@playdatetech/core@1.2.1</code> enforces a hard <code>&ge; 95%</code> V8 coverage threshold across statements, branches, functions, and lines—verified across unit, security-regression, live 4-node TCP, black-box build, stress, and fuzz suites.
+          </p>
+        </div>
+
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h3>V8 Code Coverage Telemetry</h3>
+            <p class="qa-sub">Enforced in <code>vitest.config.ts</code> against all TypeScript source modules (<code>src/**/*.ts</code>).</p>
+
+            <div class="cov-row tabular">
+              <div class="cov-label-line">
+                <span>Statements Coverage</span>
+                <span>98.92% &nbsp;(gate &ge; 95%)</span>
+              </div>
+              <div class="cov-bar-track"><div class="cov-bar-fill" style="width: 98.92%"></div></div>
+            </div>
+
+            <div class="cov-row tabular">
+              <div class="cov-label-line">
+                <span>Lines Coverage</span>
+                <span>98.92% &nbsp;(gate &ge; 95%)</span>
+              </div>
+              <div class="cov-bar-track"><div class="cov-bar-fill" style="width: 98.92%"></div></div>
+            </div>
+
+            <div class="cov-row tabular">
+              <div class="cov-label-line">
+                <span>Functions Coverage</span>
+                <span>98.27% &nbsp;(gate &ge; 95%)</span>
+              </div>
+              <div class="cov-bar-track"><div class="cov-bar-fill" style="width: 98.27%"></div></div>
+            </div>
+
+            <div class="cov-row tabular">
+              <div class="cov-label-line">
+                <span>Branches Coverage</span>
+                <span>95.37% &nbsp;(gate &ge; 95%)</span>
+              </div>
+              <div class="cov-bar-track"><div class="cov-bar-fill" style="width: 95.37%"></div></div>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <h3>Release Verification Gates</h3>
+            <p class="qa-sub">Verified on Node.js v22 ESM &amp; Web Crypto API with exit code <code>0</code>.</p>
+
+            <ul class="qa-gates-list tabular">
+              <li class="qa-gate-item">
+                <div>
+                  <strong>Strict TypeScript &amp; ESM + CLI Build</strong>
+                  <span>npm run type-check (0 errors) &middot; dist/index.js &amp; dist/cli.js</span>
+                </div>
+                <span class="pass-chip">PASS</span>
+              </li>
+              <li class="qa-gate-item">
+                <div>
+                  <strong>19 Suites &middot; 141 Automated Tests</strong>
+                  <span>Unit, Security Audit Regressions, Live 3- &amp; 4-Node TCP, Fuzz, 60-Node Stress</span>
+                </div>
+                <span class="pass-chip">141 / 141</span>
+              </li>
+              <li class="qa-gate-item">
+                <div>
+                  <strong>Publishable Package Integrity</strong>
+                  <span>npm pack --dry-run &middot; 159.3 kB tarball, dist/ &amp; docs manifest only</span>
+                </div>
+                <span class="pass-chip">VERIFIED</span>
+              </li>
+            </ul>
+
+            <div class="boundary-note">
+              <strong>Platform Boundary Transparency:</strong> All protocol logic, pure-software bus links, HTTP fetch forwarders, and live Node.js TCP mesh peers are verified in software. Deploying physical WiFi Direct, Bluetooth 5, or LoRa radios requires attaching native platform <code>RadioDriver</code> bindings, and cross-NAT circuit relay forwarding requires attaching a libp2p/WebRTC/TLS transport to <code>RelayServer</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Documentation & Official PDF Downloads Center
+         =================================================================== -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">07 &middot; Documentation &amp; Downloads</span>
+          <h2>Official specifications and implementation guide.</h2>
+          <p>
+            Download the executive architecture overview and complete headless SDK/CLI how-to manual directly below.
+          </p>
+        </div>
+
+        <div class="featured-downloads">
+          <article class="download-hero-card">
+            <div>
+              <span class="download-badge">EXECUTIVE OVERVIEW &middot; PDF</span>
+              <h3>PlayDateTech Description</h3>
+              <p>Comprehensive architectural overview of the PlayDateTech zero-server trust protocol, 6 core cryptographic primitives, Relay Contribution layer, full 7-layer mesh stack, blockchain comparison, and target institutional sectors.</p>
+            </div>
+            <div class="download-hero-footer">
+              <span class="file-meta">PlayDateTech_Description.pdf &middot; 13 KB</span>
+              <a
+                class="btn btn-primary"
+                href="downloads/PlayDateTech_Description.pdf"
+                download="PlayDateTech_Description.pdf"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download PDF
+              </a>
+            </div>
+          </article>
+
+          <article class="download-hero-card">
+            <div>
+              <span class="download-badge">IMPLEMENTATION MANUAL &middot; PDF</span>
+              <h3>PlayDateTech How-To Guide</h3>
+              <p>Step-by-step engineering manual covering the no-UI headless SDK vs. CLI mental model, installation, identity custody, Double-Ratchet channels, offline CRDT sync, multi-hop mesh setup, and module-by-module integration recipes.</p>
+            </div>
+            <div class="download-hero-footer">
+              <span class="file-meta">PlayDateTech_How_To_Guide.pdf &middot; 39 KB</span>
+              <a
+                class="btn btn-primary"
+                href="downloads/PlayDateTech_How_To_Guide.pdf"
+                download="PlayDateTech_How_To_Guide.pdf"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download PDF
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       Corporate Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="PlayDateTech">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                <circle cx="12" cy="12" r="2.6" fill="currentColor"></circle>
+                <line x1="12" y1="2" x2="12" y2="9.4"></line>
+                <line x1="21" y1="17" x2="14.3" y2="13.3"></line>
+                <line x1="3" y1="17" x2="9.7" y2="13.3"></line>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" style="color: #ffffff;">PlayDateTech</span>
+              <span class="brand-meta">Decentralized Trust &amp; Full Mesh Protocol</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Blockchain without the blockchain. Standalone cryptographic identity, forward-secret communication, offline CRDT sync, and 7-layer mesh infrastructure.
+          </p>
+          <span class="footer-pkg-pill">@playdatetech/core v1.2.1 &middot; Strict TypeScript ESM</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Protocol</h4>
+          <ul>
+            <li><a href="#architecture">Architectural Principles</a></li>
+            <li><a href="#stack">10-Layer Stack Blueprint</a></li>
+            <li><a href="#security">Cryptographic Security</a></li>
+            <li><a href="#verification">QA &amp; Coverage Ledger</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Downloads</h4>
+          <ul>
+            <li><a href="downloads/PlayDateTech_Description.pdf" download="PlayDateTech_Description.pdf">PlayDateTech Description (PDF)</a></li>
+            <li><a href="downloads/PlayDateTech_How_To_Guide.pdf" download="PlayDateTech_How_To_Guide.pdf">PlayDateTech How-To Guide (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Developers</h4>
+          <ul>
+            <li><a href="#developers">PlayDateNode Quickstart</a></li>
+            <li><a href="#developers" data-jump-tab="ratchet">Double Ratchet &amp; Groups</a></li>
+            <li><a href="#developers" data-jump-tab="vc">W3C VCs &amp; Disclosure</a></li>
+            <li><a href="#developers" data-jump-tab="cli">Headless CLI Reference</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright Hamza Abdullah - WNCDS Intelligence 2026 &middot; Released under the MIT License.</span>
+        <span>Zero central servers &middot; <code>141/141</code> tests passing &middot; <code>98.92%</code> coverage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

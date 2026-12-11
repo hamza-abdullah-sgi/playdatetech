@@ -1,0 +1,59 @@
+{
+  "name": "@playdatetech/core",
+  "version": "1.2.1",
+  "description": "PlayDateTech — Decentralized Trust & Full Mesh Protocol (Blockchain without the blockchain)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "playdate": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run type-check && npm run build && npm test"
+  },
+  "dependencies": {
+    "bs58": "^6.0.0",
+    "tweetnacl": "^1.0.3",
+    "tweetnacl-util": "^0.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "keywords": [
+    "did",
+    "w3c",
+    "eidas",
+    "p2p",
+    "mesh",
+    "crdt",
+    "decentralized",
+    "local-first",
+    "onion-routing"
+  ],
+  "author": "Hamza Abdullah - WNCDS Intelligence",
+  "homepage": "https://playdatetech.org",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
