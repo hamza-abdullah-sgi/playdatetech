@@ -2,7 +2,7 @@
 
 **Blockchain without the blockchain.** A standalone, zero-server decentralized trust and full mesh protocol written in strict TypeScript.
 
-Website: [playdatetech.org](https://playdatetech.org) · License: [MIT](LICENSE) · Version: `1.2.1`
+Website & Live Interactive Playground: [playdatetech.tech](https://playdatetech.tech) · License: [MIT](LICENSE) · Version: `1.2.1`
 
 This repository is the protocol/SDK layer, deliberately separated from consumer applications. Any application (family scheduling, healthcare, civil infrastructure, journalism, offline messaging) can import `@playdatetech/core`.
 

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol (@playdatetech/core)</title>
   <meta name="description" content="PlayDateTech (@playdatetech/core v1.2.1) is a standalone, zero-server decentralized trust and 7-layer full mesh protocol in strict TypeScript. Blockchain without the blockchain." />
-  <link rel="canonical" href="https://playdatetech.org/" />
+  <link rel="canonical" href="https://playdatetech.tech/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PlayDateTech" />
   <meta property="og:title" content="PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol" />
-  <meta property="og:description" content="Blockchain without the blockchain. Standalone strict-TypeScript decentralized trust and 7-layer full mesh protocol (@playdatetech/core v1.2.1)." />
-  <meta property="og:url" content="https://playdatetech.org/" />
+  <meta property="og:description" content="Blockchain without the blockchain. Standalone strict-TypeScript decentralized trust and 7-layer full mesh protocol (@playdatetech/core v1.2.1) with live in-browser protocol playground." />
+  <meta property="og:url" content="https://playdatetech.tech/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="PlayDateTech — Zero-Server Decentralized Trust &amp; Full Mesh Protocol" />
   <meta name="twitter:description" content="Blockchain without the blockchain. Standalone strict-TypeScript decentralized trust and 7-layer full mesh protocol (@playdatetech/core v1.2.1)." />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
 
@@ -45,11 +45,11 @@
 
       <nav class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-links">
+          <li><a class="nav-link" href="#playground">Live Playground</a></li>
           <li><a class="nav-link" href="#architecture">Architecture</a></li>
           <li><a class="nav-link" href="#stack">Protocol Stack</a></li>
           <li><a class="nav-link" href="#security">Security</a></li>
           <li><a class="nav-link" href="#developers">SDK &amp; CLI</a></li>
-          <li><a class="nav-link" href="#sectors">Sectors</a></li>
           <li><a class="nav-link" href="#verification">Verification</a></li>
         </ul>
 
@@ -108,6 +108,7 @@
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-panel">
       <ul class="mobile-drawer-list">
+        <li><a href="#playground">Live Protocol Playground</a></li>
         <li><a href="#architecture">Architecture</a></li>
         <li><a href="#stack">Protocol Stack</a></li>
         <li><a href="#security">Security Model</a></li>
@@ -167,11 +168,10 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#developers">
-              Explore SDK &amp; CLI
+            <a class="btn btn-primary" href="#playground">
+              Launch Live Playground
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
             </a>
             <a
@@ -262,6 +262,168 @@
           <div class="metric-item">
             <div class="metric-value">0</div>
             <div class="metric-label">Central Servers, Ledgers, Tokens, or Gas Fees</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Live Interactive Protocol Playground (Real @playdatetech/core in Browser)
+         =================================================================== -->
+    <section class="section section-dark" id="playground">
+      <div class="container">
+        <div class="pg-top-header">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-kicker">Live Working Product &middot; Running Real @playdatetech/core v1.2.1 in Your Browser</span>
+            <h2>Interactive Zero-Server Protocol Playground.</h2>
+            <p>
+              Every button below executes the real compiled <code>@playdatetech/core</code> TypeScript engine directly inside your browser via Web Crypto &amp; TweetNaCl—zero backend servers, zero mocked responses.
+            </p>
+          </div>
+          <div class="pg-top-actions">
+            <button class="btn btn-primary" type="button" id="pgRunAllBtn">Run All 5 Protocol Labs</button>
+            <div id="pgAllStatus" class="pg-all-status"></div>
+          </div>
+        </div>
+
+        <div class="playground-shell">
+          <div class="pg-tabs" role="tablist" aria-label="Interactive Protocol Labs">
+            <button class="pg-tab active" type="button" role="tab" aria-selected="true" data-pg-tab="id">1. W3C did:key &amp; Ed25519</button>
+            <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="ratchet">2. Signal Double Ratchet</button>
+            <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="mesh">3. 3-Hop Onion Mesh</button>
+            <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="vc">4. Selective VC &amp; Revocation</button>
+            <button class="pg-tab" type="button" role="tab" aria-selected="false" data-pg-tab="recovery">5. Shamir Recovery &amp; Sybil PoW</button>
+          </div>
+
+          <!-- Lab 1: Identity & Signing -->
+          <div class="pg-panel active" data-pg-panel="id">
+            <div class="pg-grid">
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>On-Device W3C Identity</h3>
+                  <button class="pg-btn pg-btn-ghost" type="button" id="pgGenIdBtn">Generate New DID</button>
+                </div>
+                <p class="pg-hint">Generates an Ed25519 signing keypair and derives an RFC 7748 X25519 encryption key entirely locally.</p>
+                <div id="pgIdOutput" class="pg-output"></div>
+              </div>
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Canonical Sign &amp; Tamper Check</h3>
+                </div>
+                <label class="pg-label" for="pgIdMessage">Payload Statement</label>
+                <input class="pg-input" id="pgIdMessage" type="text" value="Authorize zero-server mesh deployment on playdatetech.tech" />
+                <div class="pg-btn-row">
+                  <button class="pg-btn pg-btn-primary" type="button" id="pgSignBtn">Sign &amp; Verify</button>
+                  <button class="pg-btn pg-btn-danger" type="button" id="pgTamperBtn">Simulate Tamper Attack</button>
+                </div>
+                <div id="pgIdVerifyResult" class="pg-output"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 2: Double Ratchet -->
+          <div class="pg-panel" data-pg-panel="ratchet">
+            <div class="pg-grid">
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Bilateral Forward-Secret Session</h3>
+                  <button class="pg-btn pg-btn-ghost" type="button" id="pgRatchetResetBtn">Reset Session</button>
+                </div>
+                <p class="pg-hint">Alternate Alice &rarr; Bob and Bob &rarr; Alice to watch ephemeral X25519 Diffie-Hellman epochs rotate automatically (Post-Compromise Security).</p>
+                <div id="pgRatchetStats" class="pg-mini-grid"></div>
+                <label class="pg-label" for="pgRatchetDir">Message Direction</label>
+                <select class="pg-input" id="pgRatchetDir">
+                  <option value="a2b">Alice &rarr; Bob</option>
+                  <option value="b2a">Bob &rarr; Alice</option>
+                </select>
+                <label class="pg-label" for="pgRatchetMsg">Plaintext Message</label>
+                <input class="pg-input" id="pgRatchetMsg" type="text" value="Confidential field telemetry over Double Ratchet v2" />
+                <div class="pg-btn-row">
+                  <button class="pg-btn pg-btn-primary" type="button" id="pgRatchetSendBtn">Encrypt &amp; Deliver</button>
+                  <button class="pg-btn pg-btn-danger" type="button" id="pgRatchetReplayBtn">Test Replay Attack</button>
+                </div>
+                <div id="pgRatchetReplay" class="pg-output" style="margin-top: 12px;"></div>
+              </div>
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Live Encrypted Wire Packets</h3>
+                </div>
+                <div id="pgRatchetLog" class="pg-output"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 3: 3-Hop Onion Mesh -->
+          <div class="pg-panel" data-pg-panel="mesh">
+            <div class="pg-card">
+              <div class="pg-card-head">
+                <h3>4-Node Multi-Hop Onion Mesh (Alice &rarr; Relay-1 &rarr; Relay-2 &rarr; Dave)</h3>
+              </div>
+              <p class="pg-hint">Spins up 4 real <code>MeshNode</code> instances on <code>VirtualMeshNetwork</code>, wraps 3 nested X25519/XSalsa20-Poly1305 onion layers with uniform padding and scrubbed <code>hopPath</code>, and inspects every wire frame seen by intermediate relays.</p>
+              <div class="pg-inline-form">
+                <input class="pg-input" id="pgMeshMsg" type="text" value="Disaster clinic coordinates: 25.2048 N, 55.2708 E — oxygen confirmed" />
+                <button class="pg-btn pg-btn-primary" type="button" id="pgMeshSendBtn">Route 3-Hop Onion Packet</button>
+              </div>
+              <div id="pgMeshOutput" class="pg-output"></div>
+            </div>
+          </div>
+
+          <!-- Lab 4: Selective Disclosure VC & Revocation -->
+          <div class="pg-panel" data-pg-panel="vc">
+            <div class="pg-grid">
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Select Claims to Disclose</h3>
+                </div>
+                <p class="pg-hint">Toggle claims below. Hidden claims never leave the holder's wallet—only salted SHA-256 commitments remain in the signed W3C VC.</p>
+                <div class="pg-check-grid">
+                  <label class="pg-check"><input type="checkbox" name="pgVcClaim" value="role" checked /> <span><strong>role:</strong> Field Mesh Coordinator</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgVcClaim" value="organization" checked /> <span><strong>organization:</strong> WNCDS Sovereign Network</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgVcClaim" value="clearanceLevel" /> <span><strong>clearanceLevel:</strong> Tier-3 Emergency</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgVcClaim" value="birthYear" /> <span><strong>birthYear:</strong> 1988</span></label>
+                </div>
+                <div class="pg-btn-row">
+                  <button class="pg-btn pg-btn-danger" type="button" id="pgVcRevokeBtn">Revoke Credential Offline</button>
+                </div>
+              </div>
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Offline Verifier Result</h3>
+                </div>
+                <div id="pgVcOutput" class="pg-output"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 5: Shamir Social Recovery & Sybil PoW -->
+          <div class="pg-panel" data-pg-panel="recovery">
+            <div class="pg-grid">
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Shamir 3-of-5 Social Recovery (GF(256))</h3>
+                  <button class="pg-btn pg-btn-ghost" type="button" id="pgRecRegenBtn">New Bundle</button>
+                </div>
+                <p class="pg-hint">Select any 3 of 5 guardian DIDs to reconstruct owner identity <code id="pgRecOwner"></code> offline. Select fewer than 3 to verify threshold refusal.</p>
+                <div class="pg-check-grid">
+                  <label class="pg-check"><input type="checkbox" name="pgGuardian" value="0" checked /> <span>Guardian 1 (Sealed Share #1)</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgGuardian" value="1" checked /> <span>Guardian 2 (Sealed Share #2)</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgGuardian" value="2" checked /> <span>Guardian 3 (Sealed Share #3)</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgGuardian" value="3" /> <span>Guardian 4 (Sealed Share #4)</span></label>
+                  <label class="pg-check"><input type="checkbox" name="pgGuardian" value="4" /> <span>Guardian 5 (Sealed Share #5)</span></label>
+                </div>
+                <div id="pgRecOutput" class="pg-output"></div>
+              </div>
+              <div class="pg-card">
+                <div class="pg-card-head">
+                  <h3>Sybil Defense — 4-Zero DID Proof of Work</h3>
+                </div>
+                <p class="pg-hint">Computes a live SHA-256 <code>0000...</code> Proof-of-Work admission token bound to your current <code>did:key</code> via Ed25519 signature.</p>
+                <div class="pg-btn-row">
+                  <button class="pg-btn pg-btn-primary" type="button" id="pgPowBtn">Mine 4-Zero Sybil PoW</button>
+                </div>
+                <div id="pgPowOutput" class="pg-output"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -755,21 +917,22 @@
         <div class="footer-col">
           <h4>Developers</h4>
           <ul>
+            <li><a href="#playground">Live Protocol Playground</a></li>
             <li><a href="#developers">PlayDateNode Quickstart</a></li>
             <li><a href="#developers" data-jump-tab="ratchet">Double Ratchet &amp; Groups</a></li>
-            <li><a href="#developers" data-jump-tab="vc">W3C VCs &amp; Disclosure</a></li>
-            <li><a href="#developers" data-jump-tab="cli">Headless CLI Reference</a></li>
+            <li><a href="https://playdate.place" target="_blank" rel="noopener noreferrer">Reference Consumer App (playdate.place) &nearr;</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>Copyright Hamza Abdullah - WNCDS Intelligence 2026 &middot; Released under the MIT License.</span>
-        <span>Zero central servers &middot; <code>141/141</code> tests passing &middot; <code>98.92%</code> coverage</span>
+        <span>playdatetech.tech &middot; Zero central servers &middot; <code>141/141</code> tests passing &middot; <code>98.92%</code> coverage</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script type="module" src="playground.js?v=2"></script>
 </body>
 </html>

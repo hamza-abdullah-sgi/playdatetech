@@ -1,4 +1,4 @@
-# PlayDateTech Static Site — Namecheap / Apache / LiteSpeed Configuration
+# PlayDateTech Static Site (playdatetech.tech) — Namecheap / Apache / LiteSpeed Configuration
 DirectoryIndex index.html
 Options -Indexes
 
@@ -20,16 +20,16 @@ Options -Indexes
 # Browser caching for static assets
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/html "access plus 5 minutes"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 5 minutes"
+  ExpiresByType application/javascript "access plus 5 minutes"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType application/pdf "access plus 1 day"
 </IfModule>
 
-# Uncomment once SSL / AutoSSL is active on your Namecheap domain:
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} !=on
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>
+# Enforce HTTPS for playdatetech.tech
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
